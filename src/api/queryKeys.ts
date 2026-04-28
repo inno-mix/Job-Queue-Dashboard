@@ -1,0 +1,19 @@
+import type { JobListQuery, WorkerListQuery } from "@/types/api.types";
+
+export const jobKeys = {
+  all: ["jobs"] as const,
+  lists: () => [...jobKeys.all, "list"] as const,
+  list: (query?: JobListQuery) => [...jobKeys.lists(), query] as const,
+  detail: (id: string) => [...jobKeys.all, "detail", id] as const,
+};
+
+export const workerKeys = {
+  all: ["workers"] as const,
+  lists: () => [...workerKeys.all, "list"] as const,
+  list: (query?: WorkerListQuery) => [...workerKeys.lists(), query] as const,
+};
+
+export const metricKeys = {
+  all: ["metrics"] as const,
+  current: () => [...metricKeys.all, "current"] as const,
+};

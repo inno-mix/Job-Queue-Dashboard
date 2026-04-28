@@ -181,7 +181,7 @@ worker:update   → worker status changed
 - [x] Week 3, Task 9: Socket.io server on the backend
 - [x] Week 3, Task 10: useWebSocket hook + typed events
 - [x] Week 3, Task 11: Live job status feed
-- [ ] Week 3, Task 12: Live metrics via WebSocket
+- [x] Week 3, Task 12: Live metrics via WebSocket
 - [ ] Week 4, Task 13: Jobs dashboard — full CRUD
 - [ ] Week 5, Task 14: Analytics page with Recharts
 - [ ] Week 5, Task 15: Workers page

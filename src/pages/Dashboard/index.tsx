@@ -6,6 +6,7 @@ import { useUiStore } from "@/store/ui.store";
 import JobCard from "@/components/features/JobCard";
 import JobFilters from "@/components/features/JobFilters";
 import JobSubmitForm from "@/components/features/JobSubmitForm";
+import QueueStats from "@/components/features/QueueStats";
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 
@@ -42,6 +43,9 @@ export default function DashboardPage() {
           Submit job
         </Button>
       </div>
+
+      {/* Live metrics */}
+      <QueueStats />
 
       {/* Filters */}
       <JobFilters />

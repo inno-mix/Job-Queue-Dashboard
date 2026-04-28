@@ -1,7 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { RouterProvider } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import router from "./router";
 import "./index.css";
 
 const queryClient = new QueryClient({
@@ -20,10 +22,7 @@ if (!rootElement) throw new Error("Root element not found");
 createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-        <h1>Job Queue Dashboard</h1>
-        <p>Phase 2 scaffold ready ✓</p>
-      </div>
+      <RouterProvider router={router} />
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   </StrictMode>,

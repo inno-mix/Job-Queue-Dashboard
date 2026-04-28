@@ -6,7 +6,7 @@ A real-time job queue dashboard frontend built with React 19, TypeScript, Vite, 
 
 ## Relationship to Phase 1
 
-This is the frontend for the backend built in Phase 1 (`job-queue-api`). The two projects are separate repositories but deployed together. The backend runs on port 8000, the frontend on port 5173 (dev) or deployed to Vercel.
+This is the frontend for the backend built in Phase 1 (`job-queue-api`). The two projects are separate repositories but deployed together. The backend runs on port 3000, the frontend on port 5173 (dev) or deployed to Vercel.
 
 ## Tech stack
 
@@ -84,8 +84,8 @@ All API calls go through `src/api/client.ts` — a typed fetch wrapper. Endpoint
 ## Environment variables
 
 ```bash
-VITE_API_URL=http://localhost:8000
-VITE_WS_URL=http://localhost:8000
+VITE_API_URL=http://localhost:3000
+VITE_WS_URL=http://localhost:3000
 ```
 
 ## Commands
@@ -108,7 +108,7 @@ npm run test:coverage # Coverage report (80%+ threshold)
 # 1. Start the Phase 1 backend first
 cd ../job-queue-api
 docker-compose up -d
-npm run dev        # API on port 8000
+npm run dev        # API on port 3000
 
 # 2. In a new terminal, start the frontend
 cd ../job-queue-dashboard
@@ -170,9 +170,9 @@ worker:update   → worker status changed
 
 ## Progress tracker
 
-- [ ] Week 1, Task 1: Vite + React 19 + TypeScript scaffold
-- [ ] Week 1, Task 2: React Router v7 routing + layouts
-- [ ] Week 1, Task 3: Design system components
+- [x] Week 1, Task 1: Vite + React 19 + TypeScript scaffold
+- [x] Week 1, Task 2: React Router v7 routing + layouts
+- [x] Week 1, Task 3: Design system components
 - [ ] Week 1, Task 4: Typed API client + TanStack Query setup
 - [ ] Week 2, Task 5: Zustand store slices
 - [ ] Week 2, Task 6: TanStack Query hooks for jobs, workers, metrics

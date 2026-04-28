@@ -184,7 +184,7 @@ worker:update   → worker status changed
 - [x] Week 3, Task 12: Live metrics via WebSocket
 - [x] Week 4, Task 13: Jobs dashboard — full CRUD
 - [x] Week 5, Task 14: Analytics page with Recharts
-- [ ] Week 5, Task 15: Workers page
+- [x] Week 5, Task 15: Workers page
 - [ ] Week 6, Task 16: Mobile responsive + dark mode
 - [ ] Week 6, Task 17: Vitest + React Testing Library tests
 - [ ] Week 6, Task 18: Deploy to Vercel

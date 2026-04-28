@@ -175,7 +175,7 @@ worker:update   → worker status changed
 - [x] Week 1, Task 3: Design system components
 - [x] Week 1, Task 4: Typed API client + TanStack Query setup
 - [x] Week 2, Task 5: Zustand store slices
-- [ ] Week 2, Task 6: TanStack Query hooks for jobs, workers, metrics
+- [x] Week 2, Task 6: TanStack Query hooks for jobs, workers, metrics
 - [ ] Week 2, Task 7: Optimistic updates for cancel + retry
 - [ ] Week 2, Task 8: React Hook Form + Zod job submission form
 - [ ] Week 3, Task 9: Socket.io server on the backend

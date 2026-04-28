@@ -4,6 +4,7 @@ import { useJobList } from "@/hooks/useJobs";
 import { useJobsStore } from "@/store/jobs.store";
 import { useUiStore } from "@/store/ui.store";
 import JobCard from "@/components/features/JobCard";
+import JobDetail from "@/components/features/JobDetail";
 import JobFilters from "@/components/features/JobFilters";
 import JobSubmitForm from "@/components/features/JobSubmitForm";
 import QueueStats from "@/components/features/QueueStats";
@@ -13,7 +14,7 @@ import Button from "@/components/ui/Button";
 export default function DashboardPage() {
   const [submitOpen, setSubmitOpen] = useState(false);
   const { data, isLoading, isError } = useJobList();
-  const { setFilters, setSelectedJobId } = useJobsStore();
+  const { setFilters, selectedJobId, setSelectedJobId } = useJobsStore();
   const wsStatus = useUiStore((s) => s.wsStatus);
 
   return (
@@ -124,6 +125,16 @@ export default function DashboardPage() {
         size="md"
       >
         <JobSubmitForm onSuccess={() => setSubmitOpen(false)} />
+      </Modal>
+
+      {/* Job detail modal */}
+      <Modal
+        open={selectedJobId !== null}
+        onClose={() => setSelectedJobId(null)}
+        title="Job details"
+        size="md"
+      >
+        {selectedJobId && <JobDetail jobId={selectedJobId} />}
       </Modal>
     </div>
   );

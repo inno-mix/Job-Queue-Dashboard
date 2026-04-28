@@ -182,7 +182,7 @@ worker:update   → worker status changed
 - [x] Week 3, Task 10: useWebSocket hook + typed events
 - [x] Week 3, Task 11: Live job status feed
 - [x] Week 3, Task 12: Live metrics via WebSocket
-- [ ] Week 4, Task 13: Jobs dashboard — full CRUD
+- [x] Week 4, Task 13: Jobs dashboard — full CRUD
 - [ ] Week 5, Task 14: Analytics page with Recharts
 - [ ] Week 5, Task 15: Workers page
 - [ ] Week 6, Task 16: Mobile responsive + dark mode

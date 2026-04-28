@@ -18,7 +18,7 @@ export default function JobFilters() {
   return (
     <div className="space-y-3">
       {/* Status tabs */}
-      <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
         <button
           onClick={() => setFilters({ status: undefined })}
           className={cn(

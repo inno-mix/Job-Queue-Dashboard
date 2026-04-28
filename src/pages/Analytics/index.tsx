@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import { useMetrics } from "@/hooks/useMetrics";
 import { useMetricsHistory } from "@/hooks/useMetricsHistory";
+import { useDarkMode } from "@/hooks/useDarkMode";
 import { formatDuration } from "@/utils/formatters";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 
@@ -31,6 +32,9 @@ const WORKER_COLORS = ["#3b82f6", "#10b981", "#6b7280"];
 export default function AnalyticsPage() {
   const { data, isLoading } = useMetrics();
   const history = useMetricsHistory();
+  const isDark = useDarkMode();
+  const gridColor = isDark ? "#374151" : "#e5e7eb";
+  const tickColor = isDark ? "#9ca3af" : "#6b7280";
 
   if (isLoading && !data) {
     return (
@@ -94,14 +98,14 @@ export default function AnalyticsPage() {
             {history.length < 2 ? (
               <Empty />
             ) : (
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={history}>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    className="stroke-gray-200 dark:stroke-gray-700"
+                    stroke={gridColor}
                   />
-                  <XAxis dataKey="label" tick={{ fontSize: 11 }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: tickColor }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: tickColor }} unit="%" />
                   <Tooltip formatter={(v) => [`${v ?? 0}%`, "Success rate"]} />
                   <Line
                     type="monotone"
@@ -125,14 +129,14 @@ export default function AnalyticsPage() {
             {history.length < 2 ? (
               <Empty />
             ) : (
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={history}>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    className="stroke-gray-200 dark:stroke-gray-700"
+                    stroke={gridColor}
                   />
-                  <XAxis dataKey="label" tick={{ fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: tickColor }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: tickColor }} />
                   <Tooltip formatter={(v) => [v ?? 0, "Jobs/hr"]} />
                   <Line
                     type="monotone"
@@ -153,7 +157,7 @@ export default function AnalyticsPage() {
             <CardTitle>Job status distribution</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={200}>
               <BarChart data={statusData} layout="vertical">
                 <CartesianGrid
                   strokeDasharray="3 3"
@@ -161,13 +165,13 @@ export default function AnalyticsPage() {
                 />
                 <XAxis
                   type="number"
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fill: tickColor }}
                   allowDecimals={false}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fill: tickColor }}
                   width={70}
                 />
                 <Tooltip />
@@ -191,21 +195,21 @@ export default function AnalyticsPage() {
               <CardTitle>Top job types</CardTitle>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={topTypes} layout="vertical">
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    className="stroke-gray-200 dark:stroke-gray-700"
+                    stroke={gridColor}
                   />
                   <XAxis
                     type="number"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 11, fill: tickColor }}
                     allowDecimals={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="type"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 11, fill: tickColor }}
                     width={110}
                   />
                   <Tooltip />
@@ -221,7 +225,7 @@ export default function AnalyticsPage() {
               <CardTitle>Worker distribution</CardTitle>
             </CardHeader>
             <CardContent className="flex items-center justify-center">
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie
                     data={workerData}
@@ -251,14 +255,14 @@ export default function AnalyticsPage() {
               <CardTitle>Queue depth over time</CardTitle>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={history}>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    className="stroke-gray-200 dark:stroke-gray-700"
+                    stroke={gridColor}
                   />
-                  <XAxis dataKey="label" tick={{ fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: tickColor }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: tickColor }} />
                   <Tooltip />
                   <Legend />
                   <Line

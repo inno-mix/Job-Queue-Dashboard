@@ -57,10 +57,11 @@ export default function Modal({
     <dialog
       ref={dialogRef}
       className={cn(
-        "w-full rounded-xl border border-gray-200 bg-white p-0 shadow-xl",
+        "w-[calc(100%-2rem)] rounded-xl border border-gray-200 bg-white p-0 shadow-xl",
         "dark:border-gray-700 dark:bg-gray-900",
         "backdrop:bg-black/50 backdrop:backdrop-blur-sm",
         "open:animate-in open:fade-in-0 open:zoom-in-95",
+        "max-h-[calc(100dvh-4rem)] flex flex-col",
         sizeClasses[size],
         className,
       )}
@@ -68,7 +69,7 @@ export default function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
         <div>
           {title && (
             <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
@@ -91,7 +92,7 @@ export default function Modal({
           <X size={16} aria-hidden="true" />
         </Button>
       </div>
-      <div className="px-6 py-4">{children}</div>
+      <div className="px-5 py-4 overflow-y-auto">{children}</div>
     </dialog>
   );
 }

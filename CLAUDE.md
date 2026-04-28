@@ -173,8 +173,8 @@ worker:update   → worker status changed
 - [x] Week 1, Task 1: Vite + React 19 + TypeScript scaffold
 - [x] Week 1, Task 2: React Router v7 routing + layouts
 - [x] Week 1, Task 3: Design system components
-- [ ] Week 1, Task 4: Typed API client + TanStack Query setup
-- [ ] Week 2, Task 5: Zustand store slices
+- [x] Week 1, Task 4: Typed API client + TanStack Query setup
+- [x] Week 2, Task 5: Zustand store slices
 - [ ] Week 2, Task 6: TanStack Query hooks for jobs, workers, metrics
 - [ ] Week 2, Task 7: Optimistic updates for cancel + retry
 - [ ] Week 2, Task 8: React Hook Form + Zod job submission form

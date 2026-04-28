@@ -1,15 +1,9 @@
 import { useEffect } from "react";
 import { X, CheckCircle, XCircle, AlertTriangle, Info } from "lucide-react";
 import { cn } from "@/utils/cn";
+import type { ToastItem, ToastVariant } from "@/types/ui.types";
 
-export type ToastVariant = "success" | "error" | "warning" | "info";
-
-export interface ToastItem {
-  id: string;
-  variant: ToastVariant;
-  title: string;
-  description?: string;
-}
+export type { ToastVariant, ToastItem };
 
 export interface ToastProps {
   toast: ToastItem;

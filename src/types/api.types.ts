@@ -67,9 +67,9 @@ export interface CreateJobPayload {
 }
 
 export interface JobListQuery {
-  status?: JobStatus;
-  priority?: JobPriority;
-  type?: string;
+  status?: JobStatus | undefined;
+  priority?: JobPriority | undefined;
+  type?: string | undefined;
   page?: number;
   limit?: number;
 }

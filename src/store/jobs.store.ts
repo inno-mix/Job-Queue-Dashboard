@@ -2,9 +2,9 @@ import { create } from "zustand";
 import type { JobStatus, JobPriority } from "@/types/api.types";
 
 export interface JobFilters {
-  status?: JobStatus;
-  priority?: JobPriority;
-  type?: string;
+  status?: JobStatus | undefined;
+  priority?: JobPriority | undefined;
+  type?: string | undefined;
   page: number;
   limit: number;
 }

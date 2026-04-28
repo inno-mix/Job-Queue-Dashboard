@@ -178,7 +178,7 @@ worker:update   → worker status changed
 - [x] Week 2, Task 6: TanStack Query hooks for jobs, workers, metrics
 - [x] Week 2, Task 7: Optimistic updates for cancel + retry
 - [x] Week 2, Task 8: React Hook Form + Zod job submission form
-- [ ] Week 3, Task 9: Socket.io server on the backend
+- [x] Week 3, Task 9: Socket.io server on the backend
 - [ ] Week 3, Task 10: useWebSocket hook + typed events
 - [ ] Week 3, Task 11: Live job status feed
 - [ ] Week 3, Task 12: Live metrics via WebSocket

@@ -32,7 +32,7 @@ export function useMetricsHistory() {
       const point: MetricsSnapshot = {
         time: now,
         label: toLabel(now),
-        successRate: Number((data.successRate * 100).toFixed(1)),
+        successRate: Number(data.successRate.toFixed(1)),
         throughput: data.throughput.lastHour,
         pending: data.counts.pending,
         running: data.counts.running,

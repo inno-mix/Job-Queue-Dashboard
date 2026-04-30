@@ -90,6 +90,66 @@ export interface WorkerListQuery {
   status?: WorkerStatus;
 }
 
+// ---- Document ----
+
+export interface Document {
+  id: string;
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  chunkCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DocumentListResult {
+  documents: Document[];
+  total: number;
+}
+
+// ---- AI Job Log ----
+
+export interface AiJobLog {
+  id: string;
+  jobId: string;
+  provider: string;
+  model: string;
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+  estimatedCostUsd: number;
+  evalFaithfulness: number | null;
+  evalRelevance: number | null;
+  evalCompleteness: number | null;
+  durationMs: number;
+  createdAt: string;
+}
+
+// ---- AI Metrics ----
+
+export interface AiMetrics {
+  totalJobs: number;
+  totalTokens: number;
+  totalCostUsd: number;
+  avgFaithfulness: number | null;
+  avgRelevance: number | null;
+  avgCompleteness: number | null;
+  byProvider: Array<{
+    provider: string;
+    model: string;
+    jobCount: number;
+    totalTokens: number;
+    totalCostUsd: number;
+  }>;
+}
+
+export interface AiMetricsDaily {
+  date: string;
+  jobCount: number;
+  totalTokens: number;
+  totalCostUsd: number;
+}
+
 // ---- Metrics ----
 
 export interface QueueMetrics {

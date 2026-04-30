@@ -53,6 +53,28 @@ async function request<T>(
   return json.data;
 }
 
+async function upload<T>(path: string, formData: FormData): Promise<T> {
+  const url = new URL(`${env.apiUrl}${path}`);
+
+  const response = await fetch(url.toString(), {
+    method: "POST",
+    body: formData,
+    // No Content-Type header — browser sets it with the correct multipart boundary
+  });
+
+  const json = (await response.json()) as ApiResponse<T>;
+
+  if (!json.success) {
+    throw new ApiClientError(
+      json.error.code,
+      json.error.message,
+      json.error.details,
+    );
+  }
+
+  return json.data;
+}
+
 export const apiClient = {
   get: <T>(path: string, params?: RequestOptions["params"]) =>
     request<T>(path, { method: "GET", ...(params !== undefined && { params }) }),
@@ -62,4 +84,7 @@ export const apiClient = {
 
   delete: <T>(path: string) =>
     request<T>(path, { method: "DELETE" }),
+
+  upload: <T>(path: string, formData: FormData) =>
+    upload<T>(path, formData),
 };

@@ -2,11 +2,15 @@
 
 ## Project overview
 
-A real-time job queue dashboard frontend built with React 19, TypeScript, Vite, Zustand, TanStack Query, and WebSockets. Connects to the Phase 1 Job Queue API backend. Displays live job status updates, queue metrics with charts, worker load, and provides full job management (submit, cancel, retry).
+A real-time job queue dashboard frontend built with React 19, TypeScript, Vite, Zustand, TanStack Query, and WebSockets. Connects to the Job Queue API backend. Displays live job status updates, queue metrics with charts, worker load, and provides full job management (submit, cancel, retry). Phase 3 extends the dashboard with AI job pages: document upload, streaming LLM output, and an AI ops cost dashboard.
 
-## Relationship to Phase 1
+## Relationship to backend
 
-This is the frontend for the backend built in Phase 1 (`job-queue-api`). The two projects are separate repositories but deployed together. The backend runs on port 3000, the frontend on port 5173 (dev) or deployed to Vercel.
+This is the frontend for the backend in `../job-queue-api`. The two projects are separate repositories but deployed together. The backend runs on port 3000, the frontend on port 5173 (dev) or deployed to Vercel.
+
+- **Phase 1 backend** — job queue API, workers, PostgreSQL
+- **Phase 2 frontend** — this repo (Phases 1–2 complete)
+- **Phase 3 AI layer** — new pages and components added here; backend AI additions go in `job-queue-api`
 
 ## Tech stack
 
@@ -32,11 +36,16 @@ src/
 ├── components/       # Reusable UI components (design system)
 │   ├── ui/           # Primitives: Button, Badge, Card, Modal, Toast
 │   └── features/     # Feature components: JobCard, WorkerStatus, MetricChart
+│                     # Phase 3: StreamingOutput, DocumentUploader, EvalScoreBadge, CostTracker
 ├── hooks/            # Custom hooks: useWebSocket, useJobs, useMetrics
+│                     # Phase 3: useStream (SSE EventSource for AI job tokens)
 ├── pages/            # Route-level page components
 │   ├── Dashboard/    # Main jobs dashboard
 │   ├── Analytics/    # Charts and metrics
-│   └── Workers/      # Worker status page
+│   ├── Workers/      # Worker status page
+│   ├── Documents/    # Phase 3: upload, list, search documents
+│   ├── AiJobs/       # Phase 3: submit AI jobs, view streaming results
+│   └── AiOps/        # Phase 3: cost dashboard, eval scores, model performance
 ├── store/            # Zustand store slices
 │   ├── jobs.store.ts
 │   ├── workers.store.ts
@@ -66,6 +75,10 @@ All API calls go through `src/api/client.ts` — a typed fetch wrapper. Endpoint
 ### WebSocket pattern
 
 `useWebSocket` hook in `src/hooks/useWebSocket.ts` manages the Socket.io connection. It emits typed events to Zustand store and invalidates TanStack Query cache on job status changes. Components consume Zustand for real-time state, TanStack Query for paginated lists.
+
+### SSE streaming pattern (Phase 3)
+
+`useStream(jobId)` manages an `EventSource` connection to `GET /jobs/:id/stream`. Returns `{ tokens, done, error }`. SSE must connect directly to the backend URL — do **not** proxy SSE through Vite (see Known constraints). The `StreamingOutput` component renders tokens incrementally with a typing cursor.
 
 ### Component architecture
 
@@ -105,7 +118,7 @@ npm run test:coverage # Coverage report (80%+ threshold)
 ## Running locally
 
 ```bash
-# 1. Start the Phase 1 backend first
+# 1. Start the backend first
 cd ../job-queue-api
 docker-compose up -d
 npm run dev        # API on port 3000
@@ -120,9 +133,14 @@ npm run dev        # Dashboard on port 5173
 ## Pages and routes
 
 ```
-/               → Dashboard  (jobs list, submit form, live feed)
-/analytics      → Analytics  (charts: throughput, success rate, duration)
-/workers        → Workers    (active workers, load, heartbeat)
+/               → Dashboard   (jobs list, submit form, live feed)
+/analytics      → Analytics   (charts: throughput, success rate, duration)
+/workers        → Workers     (active workers, load, heartbeat)
+
+Phase 3:
+/documents      → Documents   (upload, list, search documents)
+/ai             → AI Jobs     (submit AI jobs, view streaming results)
+/ai-ops         → AI Ops      (cost dashboard, eval scores, model performance)
 ```
 
 ## API endpoints consumed
@@ -144,6 +162,24 @@ job:completed   → job finished successfully
 job:failed      → job failed
 metrics:update  → queue metrics snapshot
 worker:update   → worker status changed
+
+Phase 3 endpoints:
+POST   /documents         → upload a document (multipart/form-data)
+GET    /documents         → list uploaded documents
+GET    /documents/:id     → document detail + chunk count
+DELETE /documents/:id     → delete document + all chunks
+GET    /jobs/:id/stream   → SSE stream of LLM tokens (direct backend URL — not proxied)
+GET    /ai-metrics        → token usage, cost, eval scores, model breakdown
+GET    /ai-metrics/daily  → cost and usage grouped by day
+```
+
+## Phase 3 components
+
+```
+StreamingOutput     — renders tokens as they arrive via EventSource; typing cursor
+DocumentUploader    — drag and drop with progress bar + chunk preview
+EvalScoreBadge      — faithfulness / relevance / completeness scores (0.0–1.0)
+CostTracker         — token usage and estimated cost per job
 ```
 
 ## Design decisions
@@ -167,8 +203,11 @@ worker:update   → worker status changed
 - Backend must be running for the frontend to work — it has no mock mode by default
 - WebSocket reconnects automatically with exponential backoff via Socket.io
 - TanStack Query refetches job list every 30 seconds as a fallback if WebSocket drops
+- **SSE does not work through the Vite proxy** — `EventSource` for `/jobs/:id/stream` must use the direct backend URL (`http://localhost:3000/jobs/${id}/stream`) in development, not the proxied path
 
 ## Progress tracker
+
+### Phase 2 — Dashboard (complete)
 
 - [x] Week 1, Task 1: Vite + React 19 + TypeScript scaffold
 - [x] Week 1, Task 2: React Router v7 routing + layouts
@@ -187,4 +226,10 @@ worker:update   → worker status changed
 - [x] Week 5, Task 15: Workers page
 - [x] Week 6, Task 16: Mobile responsive + dark mode
 - [x] Week 6, Task 17: Vitest + React Testing Library tests
-- [ ] Week 6, Task 18: Deploy to Vercel
+- [x] Week 6, Task 18: Deploy to Vercel
+
+### Phase 3 — AI layer (frontend additions)
+
+- [x] Task 14: Streaming UI — useStream hook, token render, typing cursor
+- [x] Task 15: Document upload UI — drag and drop, progress, chunk preview
+- [x] Task 20: AI ops dashboard — cost, evals, model performance, failure analysis

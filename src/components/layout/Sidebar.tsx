@@ -1,10 +1,13 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, BarChart2, Users } from "lucide-react";
+import { LayoutDashboard, BarChart2, Users, FileText, Bot, Activity } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/analytics", label: "Analytics", icon: BarChart2, end: false },
   { to: "/workers", label: "Workers", icon: Users, end: false },
+  { to: "/documents", label: "Documents", icon: FileText, end: false },
+  { to: "/ai", label: "AI Jobs", icon: Bot, end: false },
+  { to: "/ai-ops", label: "AI Ops", icon: Activity, end: false },
 ];
 
 export default function Sidebar() {

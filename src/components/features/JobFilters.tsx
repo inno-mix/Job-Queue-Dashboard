@@ -5,7 +5,13 @@ import { useJobsStore } from "@/store/jobs.store";
 import { cn } from "@/utils/cn";
 import type { JobStatus, JobPriority } from "@/types/api.types";
 
-const STATUSES: JobStatus[] = ["pending", "running", "completed", "failed", "cancelled"];
+const STATUSES: JobStatus[] = [
+  "pending",
+  "running",
+  "completed",
+  "failed",
+  "cancelled",
+];
 const PRIORITIES: JobPriority[] = ["low", "normal", "high", "critical"];
 
 export default function JobFilters() {
@@ -18,7 +24,7 @@ export default function JobFilters() {
   return (
     <div className="space-y-3">
       {/* Status tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 py-1 scrollbar-none">
         <button
           onClick={() => setFilters({ status: undefined })}
           className={cn(
@@ -51,7 +57,9 @@ export default function JobFilters() {
         <select
           value={filters.priority ?? ""}
           onChange={(e) =>
-            setFilters({ priority: (e.target.value as JobPriority) || undefined })
+            setFilters({
+              priority: (e.target.value as JobPriority) || undefined,
+            })
           }
           className="h-8 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-xs px-2 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
         >
